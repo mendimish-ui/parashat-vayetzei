@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Недельная глава Ваеце | Бейт Хабад на Большой Бронной</title>
+    <meta name="description" content="Недельная глава Торы Ваеце и расписание молитв в синагоге на Большой Бронной">
+    <meta property="og:title" content="Недельная глава Ваеце | Бейт Хабад">
+    <meta property="og:description" content="Узнайте о недельной главе Торы и расписании молитв">
+    <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #8B9D83;
+            --sand: #E8DCC4;
+            --earth: #5C4033;
+            --sky: #B8C5D6;
+            --cream: #FFF8F0;
+        }
+
+        body {
+            font-family: 'Alef', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+            color: var(--earth);
+            line-height: 1.8;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(184, 197, 214, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            left: -10%;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(139, 157, 131, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 30px) scale(1.1); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .synagogue-logo {
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInDown 0.6s ease forwards;
+        }
+
+        .synagogue-logo img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(92, 64, 51, 0.15));
+            transition: transform 0.3s ease;
+        }
+
+        .synagogue-logo img:hover {
+            transform: scale(1.02);
+        }
+
+        .language-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        .lang-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--sage);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            color: var(--earth);
+            font-family: 'Alef', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(139, 157, 131, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(92, 64, 51, 0.15);
+        }
+
+        .lang-btn.active {
+            background: var(--sage);
+            color: white;
+            box-shadow: 0 5px 20px rgba(139, 157, 131, 0.3);
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .tab-btn {
+            padding: 25px 45px;
+            border: none;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            color: var(--earth);
+            font-family: 'Alef', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(92, 64, 51, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 100px;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(92, 64, 51, 0.15);
+            border-color: rgba(139, 157, 131, 0.3);
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--sage);
+            box-shadow: 0 8px 25px rgba(139, 157, 131, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .tab-icon,
+        .tab-emoji {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            opacity: 0.75;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 3px 6px rgba(92, 64, 51, 0.15));
+            display: block;
+            margin: 0 auto;
+        }
+
+        .tab-emoji {
+            font-size: 60px;
+            line-height: 60px;
+            text-align: center;
+        }
+
+        .tab-btn:hover .tab-icon,
+        .tab-btn:hover .tab-emoji {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .tab-btn.active .tab-icon,
+        .tab-btn.active .tab-emoji {
+            opacity: 1;
+        }
+
+        .tab-btn:hover {
+            background: rgba(139, 157, 131, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(92, 64, 51, 0.15);
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 3px solid var(--sage);
+            box-shadow: 0 -5px 20px rgba(139, 157, 131, 0.2);
+        }
+
+        .tab-ru {
+            font-family: 'Georgia', serif;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Prayer Times Styles */
+        .prayer-times-section {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.6s;
+        }
+
+        .shabbat-times-highlight {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .shabbat-time-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 243, 235, 0.95) 100%);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(92, 64, 51, 0.15);
+            border: 2px solid rgba(139, 157, 131, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shabbat-time-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .shabbat-time-box:hover::before {
+            opacity: 1;
+        }
+
+        .shabbat-time-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(92, 64, 51, 0.25);
+            border-color: var(--sage);
+        }
+
+        .candle-lighting {
+            border-left: 5px solid #FFD700;
+        }
+
+        .havdalah {
+            border-left: 5px solid #4B0082;
+        }
+
+        .shabbat-time-box .icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 160px;
+        }
+
+        .candles-image,
+        .stars-image {
+            width: 150px;
+            height: auto;
+        }
+
+        .candles-image {
+            filter: drop-shadow(0 5px 15px rgba(255, 200, 100, 0.4));
+        }
+
+        .stars-image {
+            filter: drop-shadow(0 5px 15px rgba(184, 134, 11, 0.4));
+        }
+
+        .candle-lighting .icon {
+            animation: flicker 2s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .shabbat-time-box .time-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--sage);
+            margin-bottom: 10px;
+            font-family: 'Amatic SC', cursive;
+        }
+
+        .shabbat-time-box .time-big {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--earth);
+            line-height: 1;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(92, 64, 51, 0.1);
+        }
+
+        .shabbat-time-box .day-label {
+            font-size: 1.1rem;
+            color: var(--earth);
+            opacity: 0.8;
+            font-weight: 600;
+        }
+
+        .week-info {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(92, 64, 51, 0.08);
+        }
+
+        .week-info h2 {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2.5rem;
+            color: var(--sage);
+            margin-bottom: 10px;
+        }
+
+        .dates {
+            font-size: 1.3rem;
+            color: var(--earth);
+            font-weight: 700;
+        }
+
+        .times-table {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow-x: auto;
+            overflow-y: visible;
+            box-shadow: 0 10px 40px rgba(92, 64, 51, 0.1);
+            margin-bottom: 30px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .times-table > div {
+            min-width: 500px;
+        }
+
+        .times-header {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            background: var(--sage);
+            color: white;
+            font-weight: 700;
+        }
+
+        .times-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            border-bottom: 1px solid rgba(139, 157, 131, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .times-row:hover {
+            background: rgba(139, 157, 131, 0.1);
+        }
+
+        .times-row:last-child {
+            border-bottom: none;
+        }
+
+        .shabbat-row {
+            background: rgba(184, 197, 214, 0.15);
+            font-weight: 700;
+        }
+
+        .shabbat-row:hover {
+            background: rgba(184, 197, 214, 0.25);
+        }
+
+        .time-cell {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .header-cell {
+            font-size: 1.2rem;
+            padding: 25px 20px;
+        }
+
+        .day-cell {
+            font-weight: 700;
+            color: var(--earth);
+            text-align: right;
+            padding-right: 30px;
+        }
+
+        .time-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8B4513;
+        }
+
+        .additional-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-box, .shavua-tov-box {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(92, 64, 51, 0.08);
+        }
+
+        .info-box h3 {
+            color: var(--sage);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .info-box p {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .shavua-tov-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sky) 100%);
+            color: white;
+            text-align: center;
+            font-family: 'Amatic SC', cursive;
+            padding: 10px;
+        }
+
+        .shavua-tov-box div {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .shavua-tov-box p {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .content[data-lang="ru"] {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .content[data-lang="ru"] h1,
+        .content[data-lang="ru"] h2,
+        .content[data-lang="ru"] h3 {
+            font-family: 'Amatic SC', cursive;
+        }
+
+        .content[data-lang="ru"] .day-cell {
+            text-align: left;
+            padding-left: 30px;
+            padding-right: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .synagogue-logo {
+                margin-bottom: 30px;
+            }
+
+            .synagogue-logo img {
+                max-width: 100%;
+            }
+
+            .tabs-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .tab-btn {
+                width: 100%;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 20px 25px;
+                gap: 8px;
+                border-radius: 15px;
+                min-height: 80px;
+            }
+
+            .tab-he,
+            .tab-ru {
+                font-size: 1.15rem;
+                text-align: center;
+                width: 100%;
+            }
+
+            .times-table {
+                overflow-x: auto;
+                border-radius: 15px;
+                margin-left: -10px;
+                margin-right: -10px;
+                width: calc(100% + 20px);
+            }
+
+            .times-header, .times-row {
+                grid-template-columns: 1.3fr 1fr 1fr 1fr;
+                min-width: 450px;
+            }
+
+            .time-cell {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+
+            .header-cell {
+                font-size: 0.95rem;
+                padding: 18px 8px;
+            }
+
+            .time-value {
+                font-size: 1.15rem;
+            }
+
+            .day-cell {
+                padding-right: 12px;
+                padding-left: 12px;
+                font-size: 0.85rem;
+            }
+
+            .additional-info {
+                grid-template-columns: 1fr;
+            }
+
+            .info-box h3 {
+                font-size: 1.15rem;
+            }
+
+            .info-box p {
+                font-size: 0.95rem;
+            }
+
+            .shavua-tov-box p {
+                font-size: 2.2rem;
+            }
+
+            .shabbat-times-highlight {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-bottom: 30px;
+            }
+
+            .shabbat-time-box {
+                padding: 30px 20px;
+            }
+
+            .shabbat-time-box .icon {
+                font-size: 3rem;
+            }
+
+            .shabbat-time-box .time-label {
+                font-size: 1.2rem;
+            }
+
+            .shabbat-time-box .time-big {
+                font-size: 3.2rem;
+            }
+
+            .shabbat-time-box .day-label {
+                font-size: 1rem;
+            }
+
+            /* Scroll hint */
+            .times-table::after {
+                content: '← גלול לצפייה ←';
+                display: block;
+                text-align: center;
+                padding: 10px;
+                font-size: 0.85rem;
+                color: var(--sage);
+                opacity: 0.7;
+            }
+
+            .content[data-lang="ru"] .times-table::after {
+                content: '→ прокрутите для просмотра →';
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        h1 {
+            font-family: 'Amatic SC', cursive;
+            font-size: 4.5rem;
+            color: var(--sage);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--earth);
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .story-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 45px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(92, 64, 51, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(139, 157, 131, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        h2 {
+            font-family: 'Amatic SC', cursive;
+            font-size: 2.5rem;
+            color: var(--sage);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(to left, var(--sage), transparent);
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(184, 197, 214, 0.3) 0%, rgba(139, 157, 131, 0.2) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-right: 4px solid var(--sage);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.6s;
+        }
+
+        .highlight p {
+            margin-bottom: 0;
+            font-style: italic;
+            color: var(--earth);
+        }
+
+        .moments {
+            display: grid;
+            gap: 25px;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.9s;
+        }
+
+        .moment {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 25px;
+            border-radius: 12px;
+            border-right: 3px solid var(--sky);
+            transition: all 0.3s ease;
+        }
+
+        .moment:hover {
+            transform: translateX(-5px);
+            box-shadow: 5px 5px 20px rgba(92, 64, 51, 0.1);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .moment h3 {
+            color: var(--sage);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .moment p {
+            font-size: 1.05rem;
+            margin-bottom: 0;
+        }
+
+        .quote {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--sage);
+            font-weight: 700;
+            margin: 60px 0 40px;
+            padding: 0 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1.2s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            color: var(--earth);
+            opacity: 0.6;
+            font-size: 0.95rem;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 0.6; }
+            from { opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            .story-section {
+                padding: 35px 25px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            p {
+                font-size: 1.05rem;
+            }
+
+            .quote {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="synagogue-logo">
+            <img src="synagogue-logo.png" alt="Синагога на Большой Бронной">
+        </div>
+
+        <div class="language-toggle">
+            <button class="lang-btn" data-lang="he">עברית</button>
+            <button class="lang-btn active" data-lang="ru">Русский</button>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="parasha">
+                <span class="tab-he">פרשת השבוע</span>
+                <span class="tab-ru">Недельная глава</span>
+            </button>
+            <button class="tab-btn" data-tab="shabbat">
+                <span class="tab-he">זמני שבת</span>
+                <span class="tab-ru">Времена Шаббата</span>
+            </button>
+            <button class="tab-btn" data-tab="times">
+                <span class="tab-he">זמני תפילות</span>
+                <span class="tab-ru">Расписание молитв</span>
+            </button>
+        </div>
+
+        <!-- Parasha Content -->
+        <div class="tab-content active" data-tab="parasha">
+        <div class="content" data-lang="he" style="display: none;">
+        <header>
+            <h1>פרשת ויצא</h1>
+            <p class="subtitle">בראשית כ״ח:י - ל״ב:ג</p>
+        </header>
+
+        <div class="story-section">
+            <h2>חֲלוֹם יַעֲקֹב</h2>
+            <p>בְּעֵצַת אִמּוֹ וּבְבִרְכַּת אָבִיו יוֹצֵא יַעֲקֹב אֶת בְּאֵר שֶׁבַע, וְהוּא בֶּן 63 שָׁנִים, אֶל מִשְׁפַּחַת לָבָן בְּחָרָן. בְּדַרְכּוֹ הוּא עוֹבֵר בַּמָּקוֹם הֶעָתִיד לִהְיוֹת בֵּית הַמִּקְדָּשׁ. הַקָּדוֹשׁ בָּרוּךְ הוּא מְקַצֵּר אֶת הַיּוֹם כְּדֵי שֶׁיַּעֲקֹב יֵאָלֵץ לַעֲצֹר לַחֲנָיָה וְלַעֲשׂוֹת אֶת הַלַּיְלָה בַּמָּקוֹם הַקָּדוֹשׁ.</p>
+            <p>בִּשְׁנָתוֹ חוֹלֵם יַעֲקֹב עַל "סֻלָּם מֻצָּב אַרְצָה וְרֹאשׁוֹ מַגִּיעַ הַשָּׁמָיְמָה". בַּחֲלוֹמוֹ הוּא רוֹאֶה מַלְאֲכֵי אֱלֹקִים עוֹלִים וְיוֹרְדִים בַּסֻּלָּם. וּלְפֶתַע הִתְגַּלּוּת ה' אֵלָיו. הַקָּדוֹשׁ בָּרוּךְ הוּא נִצָּב עָלָיו וְאוֹמֵר: "אֲנִי ה' אֱלֹקֵי אַבְרָהָם אָבִיךָ וֵאלֹקֵי יִצְחָק. הָאָרֶץ אֲשֶׁר אַתָּה שׁוֹכֵב עָלֶיהָ, לְךָ אֶתְּנֶנָּה וּלְזַרְעֶךָ".</p>
+            <p>וְכָךְ מַמְשִׁיךְ ה' וּמַרְעִיף עַל יַעֲקֹב בְּרָכוֹת וְהַבְטָחוֹת.</p>
+        </div>
+
+        <div class="highlight">
+            <p>יַעֲקֹב מֵקִיץ נִפְעָם מִשְּׁנָתוֹ. הִנֵּה זָכָה לִישׁוֹן בְּמָקוֹם כָּה קָדוֹשׁ בּוֹ נִגְלָה אֵלָיו ה'. הוּא נוֹטֵל אֶת הָאֶבֶן עָלֶיהָ יָשֵׁן בַּלַּיְלָה, מֵנִיחַ אוֹתָהּ כְּמַצֵּבָה וְיוֹצֵק עָלֶיהָ שֶׁמֶן. לַמָּקוֹם הוּא קוֹרֵא <strong>'בֵּית אֵל'</strong>. יַעֲקֹב נוֹדֵר לִזְבֹּחַ לַה' כַּאֲשֶׁר יָשׁוּב בְּשָׁלוֹם לְבֵית אָבִיו כְּהַבְטָחַת ה'.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>יַעֲקֹב מַגִּיעַ לְחָרָן</h2>
+            <p>יַעֲקֹב מַגִּיעַ אֶל פַּאֲתֵי חָרָן לְאַחַר 14 שָׁנָה שֶׁיָּשַׁב וְלָמַד תּוֹרָה בִּישִׁיבַת עֵבֶר, נִינוֹ שֶׁל שֵׁם-בֶּן-נֹחַ. שָׁם הוּא פוֹגֵשׁ רוֹעֵי צֹאן עַל עֶדְרֵיהֶם, יוֹשְׁבִים סְבִיב לִבְאֵר מַיִם.</p>
+            <p>הוּא שׁוֹאֵל אוֹתָם לְמוֹצָאָם, וּכְשֶׁשּׁוֹמֵעַ שֶׁהֵם מֵחָרָן, הוּא שׁוֹאֵל לִשְׁלוֹמוֹ שֶׁל דּוֹדוֹ לָבָן. הָרוֹעִים מְשִׁיבִים כִּי שְׁלוֹמוֹ טוֹב, וּמְצַיְּנִים כִּי תֵּכֶף תָּבוֹא בִּתּוֹ רָחֵל לְהַשְׁקוֹת אֶת הַצֹּאן מִן הַבְּאֵר.</p>
+            <p>יַעֲקֹב מֵבִיעַ אֶת פְּלִיאָתוֹ עַל כָּךְ שֶׁהָרוֹעִים רוֹבְצִים עִם צֹאנָם, כָּךְ בְּאֶמְצַע הַיּוֹם, וְלֹא יוֹצְאִים אִתָּם לַמִּרְעֶה. הָרוֹעִים מְסַבְּרִים כִּי בָּאוּ לַבְּאֵר לְהַשְׁקוֹת אֶת הַצֹּאן, אַךְ כֵּיוָן שֶׁאֶבֶן גְּדוֹלָה עַל-פִּי הַבְּאֵר, הֵם מְמַתִּינִים לְרוֹעִים נוֹסָפִים שֶׁיָּבוֹאוּ, וְיַחַד יְגַלְגְּלוּ אֶת הָאֶבֶן.</p>
+            <p>בִּזְמַן שֶׁהֵם מְדַבְּרִים, מַגִּיעָה רָחֵל עִם צֹאן אָבִיהָ אֶל הַבְּאֵר. יַעֲקֹב מְמַהֵר, וּבְכוֹחוֹת עַל-אֱנוֹשִׁיִּים גּוֹלֵל לְבַדּוֹ אֶת הָאֶבֶן מִפִּי הַבְּאֵר וּמַשְׁקֶה אֶת צֹאן דּוֹדוֹ.</p>
+            <p>כְּשֶׁנּוֹדַע לְרָחֵל כִּי זֶהוּ יַעֲקֹב, בֶּן דּוֹדָתָהּ רִבְקָה, הִיא מְמַהֶרֶת לְבַשֵּׂר לְאָבִיהָ. לָבָן רָץ לְהַקְבִּיל אֶת פְּנֵי יַעֲקֹב וּמַזְמִינוֹ בְּחוֹם לְהִתְאָרֵחַ בְּבֵיתוֹ.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>בְּבֵית לָבָן</h2>
+            <p>יַעֲקֹב מִתְיַשֵּׁב בְּבֵית לָבָן וְרוֹעֶה אֶת צֹאנוֹ. לְאַחַר חֹדֶשׁ יָמִים אוֹמֵר לָבָן כִּי הוּא מְבַקֵּשׁ לְשַׁלֵּם לְיַעֲקֹב שָׂכָר בְּגִין עֲבוֹדָתוֹ. יַעֲקֹב מְבַקֵּשׁ בְּשָׂכָר עֲבוֹדָה שֶׁל שֶׁבַע שָׁנִים, לָשֵׂאת לְאִשָּׁה אֶת בִּתּוֹ שֶׁל לָבָן. מִבֵּין הַשְּׁתַּיִם, לֵאָה וְרָחֵל, בּוֹחֵר יַעֲקֹב בְּרָחֵל.</p>
+            <p>יַעֲקֹב מְמַלֵּא אֶת חֶלְקוֹ בָּעִסְקָה, וּלְאַחַר שֶׁבַע שְׁנוֹת עֲבוֹדָה מְבַקֵּשׁ לָשֵׂאת אֶת רָחֵל לְאִשָּׁה. לָבָן עוֹרֵךְ חֲתֻנָּה גְּדוֹלָה, אַךְ מְרַמֶּה אֶת יַעֲקֹב וּמַשִּׂיא לוֹ אֶת הַבַּת הַגְּדוֹלָה לֵאָה.</p>
+            <p>כְּשֶׁמְּגַלֶּה יַעֲקֹב אֶת הַתַּרְמִית, הוּא פּוֹנֶה בְּכַעַס אֶל לָבָן וּמְבַקֵּשׁ הֶסְבֵּר. הַלֶּה מִצְטַדֵּק וּמְסַבֵּר כִּי אֵין מִנְהַג הַמָּקוֹם לְהַשִּׂיא אֶת הַבַּת הַצְּעִירָה לִפְנֵי הַבְּכִירָה. סוֹפוֹ שֶׁל דָּבָר הֵם מְסַכְּמִים כִּי יַעֲקֹב יִשָּׂא גַּם אֶת רָחֵל, לְאַלְתַּר, וּתְמוּרַת זֹאת יַעֲבֹד עוֹד שֶׁבַע שָׁנִים בְּבֵית לָבָן.</p>
+            <p>ה' רוֹאֶה בְּצַעֲרָהּ שֶׁל לֵאָה שֶׁאֵינָהּ הָאִשָּׁה הָאֲהוּבָה עַל יַעֲקֹב, וּמְפַצֶּה אוֹתָהּ בִּפְרִי בֶטֶן. לֵאָה יוֹלֶדֶת אַרְבָּעָה יְלָדִים: רְאוּבֵן, שִׁמְעוֹן, לֵוִי וִיהוּדָה.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>רָחֵל וְלֵאָה</h2>
+            <p>רָחֵל מְקַנְּאַת בַּאֲחוֹתָהּ שֶׁזָּכְתָה לִילָדִים, וְהִיא מַפְנָה אֶת צַעֲרָהּ וְתִסְכּוּלָהּ אֶל יַעֲקֹב בַּעְלָהּ. הִיא מַצִּיעָה שֶׁיִּקַּח אֶת שִׁפְחָתָהּ בִּלְהָה, וְאוּלַי בְּלֵידָתָהּ תָּבוֹא הַבְּרָכָה גַּם לְרָחֵל עַצְמָהּ. בִּלְהָה אָכֵן יוֹלֶדֶת שְׁנֵי בָנִים לְיַעֲקֹב: דָּן וְנַפְתָּלִי.</p>
+            <p>לֵאָה, שֶׁבֵּינְתַיִם פָּסְקָה אַף הִיא לָלֶדֶת, הוֹלֶכֶת בְּדֶרֶךְ אֲחוֹתָהּ וּמוֹסֶרֶת אֶת שִׁפְחָתָהּ זִלְפָּה לְיַעֲקֹב. גַּם זִלְפָּה יוֹלֶדֶת שְׁנֵי יְלָדִים: גָּד וְאָשֵׁר.</p>
+            <p>דּוּגְמָה לְמַעֲרֶכֶת הַיְּחָסִים הַמְּסֻבֶּכֶת בְּבֵית יַעֲקֹב, אָנוּ לוֹמְדִים מִן הַסִּפּוּר הַבָּא: רְאוּבֵן, בְּנָם הַבְּכוֹר שֶׁל יַעֲקֹב וְלֵאָה חוֹזֵר מִן הַשָּׂדֶה וּבְיָדָיו דּוּדָאִים. הוּא מֵבִיא אוֹתָם אֶל אִמּוֹ. רָחֵל רוֹאָה וְעֵינֶיהָ כָּלוֹת. הִיא פּוֹנָה לְלֵאָה וּמְבַקֶּשֶׁת מִן הַדּוּדָאִים. לֵאָה עוֹנָה בְּכַעַס: לֹא דַי שֶׁלָּקַחַתְּ לִי אֶת בַּעְלִי וְגַם תִּרְצִי אֶת דּוּדָאֵי בְּנִי?!...</p>
+            <p>לְבַסּוֹף מְקַבֶּלֶת רָחֵל מִן הַדּוּדָאִים תְּמוּרַת הַבְטָחָה שֶׁיַּעֲקֹב יִהְיֶה עִם לֵאָה בְּפֶרֶק הַזְּמַן שֶׁהָיָה אָמוּר לִהְיוֹת עִם רָחֵל.</p>
+            <p>לֵאָה אָכֵן נִפְקֶדֶת לְאַחַר לֵידַת שְׁנֵי יַלְדֵי שִׁפְחָתָהּ וְהִיא יוֹלֶדֶת עוֹד שְׁנֵי בָנִים - יִשָּׂשכָר וּזְבוּלוּן, וְגַם בַּת אַחַת - דִּינָה.</p>
+            <p>רָחֵל הַשְּׁבוּרָה כָּל כָּךְ מַרְבָּה בִּתְפִלָּה. ה' שׁוֹמֵעַ לִתְפִלָּתָהּ, וְגַם הִיא זוֹכָה לְבֵן - יוֹסֵף.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>עִסְקָה חֲדָשָׁה</h2>
+            <p>לְאַחַר לֵידַת יוֹסֵף, כְּשֶׁמָּלְאוּ 14 שָׁנִים לִשְׁהוּתוֹ בְּחָרָן, מַחְלִיט יַעֲקֹב לָשׁוּב אֶל בֵּית אָבִיו. אוּלָם לָבָן שֶׁיּוֹדֵעַ כִּי מֵאָז בּוֹאוֹ שֶׁל יַעֲקֹב הַבְּרָכָה שׁוֹרָה בְּבֵיתוֹ וּבְעִסְקָיו, מְבַקֵּשׁ מִיַּעֲקֹב לְהִשָּׁאֵר אֶצְלוֹ זְמַן נוֹסָף וְאַף מַצִּיעַ לְשַׁלֵּם עַל כָּךְ. יַעֲקֹב נֶעֱנֶה לְהַפְצָרוֹתָיו שֶׁל לָבָן, אַךְ אוֹמֵר כִּי אֵינוֹ חָפֵץ בְּשָׂכָר וְהוּא מַעֲדִיף לֵיהָנוֹת מִבִּרְכַּת ה'.</p>
+            <p>לְפִי הַהֶסְכֵּם הֶחָדָשׁ יַעֲקֹב יְקַבֵּל אֶת כָּל הַכְּבָשִׂים וְהָעִזִּים שֶׁיִּוָּלְדוּ מֵעַתָּה וְעַל עוֹרָם סִימָנֵי טְלַאי אוֹ נְקֻדּוֹת חוּמוֹת.</p>
+            <p>מוּבָן שֶׁה' מְבָרֵךְ אֶת יַעֲקֹב, וּבְנִגּוּד לְכָל הַסְטָטִיסְטִיקוֹת שֶׁהָיוּ נְכוֹנוֹת עַד עַתָּה, הַצֹּאן מִתְמַלֵּא בִּכְבָשִׂים וְעִזִּים הָעוֹנִים עַל הַתְּנָאִים שֶׁהֻסְכְּמוּ. כָּךְ הוֹפֵךְ יַעֲקֹב לְעָשִׁיר גָּדוֹל וּבַעַל נְכָסִים.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>אֲוִירָה עֲכוּרָה</h2>
+            <p>חוֹלְפוֹת שֵׁשׁ שָׁנִים נוֹסָפוֹת. יַעֲקֹב שׁוֹמֵעַ אֶת בְּנֵי לָבָן מִתְלַחֲשִׁים כִּי כָּל עָשְׁרוֹ הִגִּיעַ מֵאֲבִיהֶם. גַּם אֶת פְּנֵי לָבָן הוּא רוֹאֶה שֶׁאֵינָם כִּתְמוֹל שִׁלְשׁוֹם. הוּא מֵבִין כִּי עָשְׁרוֹ הָרַב גּוֹרֵם לְקִנְאָה וּמְעַכֵּר אֶת הָאֲוִירָה.</p>
+            <p>הוּא קוֹרֵא לִשְׁתֵּי נָשָׁיו, בְּנוֹת לָבָן, וּמְסַפֵּר לָהֶן עַל תְּחוּשׁוֹתָיו. הוּא גַּם מַזְכִּיר לָהֶן אֶת כָּל מַעֲלָלֵי אֲבִיהֶן, אֶת רַמָּאוּיוֹתָיו וְנִכְלָיו. עוֹד הוּא מְסַפֵּר לָהֶן עַל חֲלוֹם שֶׁבּוֹ נִגְלָה אֵלָיו מַלְאַךְ אֱלֹקִים וּמְזָרְזוֹ לַחֲזֹר לְבֵיתוֹ.</p>
+            <p>רָחֵל וְלֵאָה עוֹנוֹת פֶּה אֶחָד, כִּי גַּם הֵן מַרְגִּישׁוֹת זָרוֹת וּמְרֻמּוֹת בְּבֵית אֲבִיהֶן, וְהֵן מְקַבְּלוֹת אֶת הַחֲלָטָתוֹ שֶׁקִּבֵּל עַל-פִּי הַצַּו הָאֱלֹקִי.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>בּוֹרְחִים מֵחָרָן</h2>
+            <p>יַעֲקֹב לוֹקֵחַ אֶת נָשָׁיו, יְלָדָיו וְכָל רְכוּשׁוֹ וְיוֹצֵא בַּחֲשָׁאִי מֵחָרָן לַחֲזֹר אַרְצָה אֶל אָבִיו יִצְחָק. לְאַחַר שְׁלוֹשָׁה יָמִים שׁוֹמֵעַ לָבָן עַל עֲזִיבַת יַעֲקֹב וּמִשְׁפַּחְתּוֹ. הוּא לוֹקֵחַ אֶת בָּנָיו אִתּוֹ, וְיוֹצֵא לִרְדֹּף אַחֲרֵי יַעֲקֹב. בַּלַּיְלָה, בָּא אֱלֹקִים אֶל לָבָן בַּחֲלוֹם, וּמַתְרֶה בּוֹ לְבַל יִפְגַּע בְּיַעֲקֹב.</p>
+            <p>בַּיּוֹם הַשְּׁבִיעִי 'לִיצִיאַת חָרָן' מַדְבִּיק לָבָן אֶת מַחֲנֵה יַעֲקֹב עַל הַר הַגִּלְעָד. הוּא פּוֹנֶה לְיַעֲקֹב בִּטְעָנוֹת קָשׁוֹת עַל כָּךְ שֶׁבָּחַר לִבְרֹחַ בְּלִי לְהוֹדִיעוֹ, וְלָקַח אֶת בְּנוֹתָיו וְנֶכְדָּיו מִבְּלִי לְאַפְשֵׁר לוֹ לְפָחוֹת לְהִפָּרֵד מֵהֶם. לָבָן גַּם טוֹעֵן שֶׁהַפְּסָלִים שֶׁלּוֹ נִגְנְבוּ, וְהוּא חוֹשֵׁד שֶׁיָּדוֹ שֶׁל יַעֲקֹב בְּכָךְ.</p>
+            <p>יַעֲקֹב מְסַבֵּר לְלָבָן כִּי עָזַב בַּחֲשָׁאִי מֵחֲשַׁשׁ שֶׁמָּא יְנַסֶּה לִמְנֹעַ אֶת הֲלִיכַת בְּנוֹתָיו. בַּאֲשֶׁר לַפְּסָלִים, יַעֲקֹב מַכְחִישׁ מִכָּל וָכֹל, שֶׁכֵּן אֵינוֹ יוֹדֵעַ שֶׁרָּחֵל אָכֵן הֶעֱלִימָה אֶת אֱלִילֵי אָבִיהָ. הוּא מַצִּיעַ לְלָבָן לַעֲרֹךְ חִפּוּשׂ.</p>
+            <p>לָבָן עוֹבֵר מֵאֹהֶל לְאֹהֶל וּמְחַפֵּשׂ. כַּאֲשֶׁר מַגִּיעַ לְאֹהֶל רָחֵל, הוּא מוֹצֵא אוֹתָהּ יוֹשֶׁבֶת עַל מוֹשַׁב כַּר-הַגָּמָל. רָחֵל מִתְנַצֶּלֶת שֶׁאֵינָהּ יְכוֹלָה לָקוּם כִּי אֵינָהּ חָשָׁה בְּטוֹב. לָבָן מְחַפֵּשׂ בְּכָל הָאֹהֶל אַךְ כְּמוּבָן לֹא בְּכַר-הַגָּמָל, שָׁם הֵם נִמְצָאִים.</p>
+            <p>לְאַחַר הַחִפּוּשׂ הַמְּבִישׁ, לֹא יָכוֹל עוֹד יַעֲקֹב לְהַבְלִיג וְהוּא פּוֹנֶה אֶל לָבָן בְּמִלִּים קָשׁוֹת. הוּא מְגוֹלֵל אֶת כָּל הַמַּעֲלָלִים שֶׁלָּבָן הִפְעִיל נֶגְדּוֹ בִּמְהָלַךְ הַשָּׁנִים, וּלְעֻמַּת זֹאת אֶת כָּל מְסִירוּתוֹ שֶׁלּוֹ וּתְרוּמָתוֹ לְעָשְׁרוֹ וְהַצְלָחָתוֹ שֶׁל לָבָן.</p>
+            <p>סוֹפוֹ-שֶׁל-דָּבָר, לָבָן מַצִּיעַ לִכְרֹת בְּרִית, וְאָכֵן הֵם מְקִימִים גַּלְעֵד מֵאֲבָנִים, אוֹת לַבְּרִית שֶׁבֵּינֵיהֶם.</p>
+            <p>לָבָן שָׁב לְבֵיתוֹ. גַּם יַעֲקֹב יוֹצֵא לְהַמְשִׁיךְ בְּמַסָּעוֹ הַבַּיְתָה. בַּדֶּרֶךְ הוּא פּוֹגֵשׁ מַלְאָכִים שֶׁבָּאוּ לְלַוּוֹתוֹ לְאֶרֶץ יִשְׂרָאֵל. לַמָּקוֹם הַמִּפְגָּשׁ הַמְּיֻחָד, הוּא קוֹרֵא <strong>'מַחֲנָיִם'</strong>.</p>
+        </div>
+
+        <div class="quote">
+            "וַיִּירָא וַיֹּאמַר מַה נּוֹרָא הַמָּקוֹם הַזֶּה<br>אֵין זֶה כִּי אִם בֵּית אֱלֹקִים<br>וְזֶה שַׁעַר הַשָּׁמָיִם"
+        </div>
+
+        <div class="story-section">
+            <h2>מָה לוֹקְחִים מֵהַפָּרָשָׁה?</h2>
+            <p>פָּרָשַׁת וַיֵּצֵא הִיא סִפּוּר עַל הַתְחָלָה חֲדָשָׁה. יַעֲקֹב יוֹצֵא מֵהַבַּיִת לְבַדּוֹ, מְפַחֵד וְלֹא בָּטוּחַ בְּמָה שֶׁמְּחַכֶּה לוֹ. אַךְ הוּא מְגַלֶּה שֶׁאֲפִלּוּ כְּשֶׁאֲנַחְנוּ לְבַד, אֲנַחְנוּ לֹא בֶּאֱמֶת לְבַד.</p>
+            <p>הַפָּרָשָׁה מְלַמֶּדֶת אוֹתָנוּ שֶׁחַיִּים זֶה לֹא תָּמִיד פָּשׁוּט - יֵשׁ אֲתְגָּרִים, רַמָּאוּיוֹת, אַכְזָבוֹת. אַךְ יֵשׁ גַּם אַהֲבָה, מִשְׁפָּחָה, צְמִיחָה וְהַצְלָחָה. וְהַכִּי חָשׁוּב - יֵשׁ גַּם הַחֲלוֹמוֹת שֶׁמַּזְכִּירִים לָנוּ שֶׁיֵּשׁ מַשֶּׁהוּ גָּדוֹל יוֹתֵר מִמָּה שֶׁאֲנַחְנוּ רוֹאִים.</p>
+            <p>יַעֲקֹב עָבַר דֶּרֶךְ אֲרֻכָּה - 20 שָׁנָה בְּחָרָן. הוּא הִתְמוֹדֵד עִם תַּרְמִית, עִם קִנְאָה, עִם כְּאֵב. אֲבָל בְּסוֹפוֹ שֶׁל דָּבָר, הוּא חוֹזֵר הַבַּיְתָה עִם 12 הַשְּׁבָטִים - עַם יִשְׂרָאֵל שֶׁיִּהְיֶה לְעוֹלָם.</p>
+        </div>
+
+        <footer>
+            
+        </footer>
+        </div>
+
+        <!-- Russian Content -->
+        <div class="content" data-lang="ru" style="display: block; direction: ltr;">
+        <header>
+            <h1>Недельная глава Ваеце</h1>
+            <p class="subtitle">Берешит 28:10 - 32:3</p>
+        </header>
+
+        <div class="story-section">
+            <h2>Сон Яакова</h2>
+            <p>По совету матери и с благословением отца Яаков покидает Беэр-Шеву в возрасте 63 лет и направляется к семье Лавана в Харан. По пути он проходит через место, которому суждено стать Храмом. Всевышний сокращает день, чтобы Яаков был вынужден остановиться на ночлег в этом святом месте.</p>
+            <p>Во сне Яаков видит "лестницу, установленную на земле, а вершина её достигает небес". Во сне он видит ангелов Всевышнего, поднимающихся и спускающихся по лестнице. И вдруг - откровение Всевышнего ему. Всевышний стоит над ним и говорит: "Я Г-сподь, Б-г Авраама, отца твоего, и Б-г Ицхака. Землю, на которой ты лежишь, тебе отдам Я и потомству твоему".</p>
+            <p>И так продолжает Всевышний изливать на Яакова благословения и обещания.</p>
+        </div>
+
+        <div class="highlight">
+            <p>Яаков просыпается потрясённым от своего сна. Вот удостоился он спать в столь святом месте, где открылся ему Всевышний. Он берёт камень, на котором спал ночью, устанавливает его как памятник и льёт на него масло. Место это он называет <strong>'Бейт-Эль'</strong> (Дом Б-га). Яаков даёт обет принести жертву Всевышнему, когда вернётся с миром в дом отца своего, как обещал Всевышний.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>Яаков прибывает в Харан</h2>
+            <p>Яаков прибывает в окрестности Харана после 14 лет, которые он провёл, изучая Тору в ешиве Эвера, правнука Шема, сына Ноаха. Там он встречает пастухов со своими стадами, сидящих вокруг колодца.</p>
+            <p>Он спрашивает их об их происхождении, и когда слышит, что они из Харана, он спрашивает о благополучии своего дяди Лавана. Пастухи отвечают, что с ним всё хорошо, и отмечают, что скоро придёт его дочь Рахель напоить овец из колодца.</p>
+            <p>Яаков выражает своё удивление тем, что пастухи лежат со своими стадами посреди дня и не выходят с ними на пастбище. Пастухи объясняют, что они пришли к колодцу напоить овец, но поскольку большой камень лежит на устье колодца, они ждут, когда придут другие пастухи, и вместе откатят камень.</p>
+            <p>Пока они разговаривают, приходит Рахель с овцами своего отца к колодцу. Яаков спешит и сверхъестественными силами один откатывает камень от устья колодца и поит овец своего дяди.</p>
+            <p>Когда Рахель узнаёт, что это Яаков, сын её тёти Ривки, она спешит сообщить об этом своему отцу. Лаван бежит навстречу Яакову и тепло приглашает его погостить в его доме.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>В доме Лавана</h2>
+            <p>Яаков поселяется в доме Лавана и пасёт его овец. Через месяц Лаван говорит, что хочет платить Яакову за его работу. Яаков просит в качестве платы за семь лет работы взять в жёны дочь Лавана. Из двух дочерей, Леи и Рахели, Яаков выбирает Рахель.</p>
+            <p>Яаков выполняет свою часть сделки, и после семи лет работы просит взять Рахель в жёны. Лаван устраивает большую свадьбу, но обманывает Яакова и выдаёт за него старшую дочь Лею.</p>
+            <p>Когда Яаков обнаруживает обман, он гневно обращается к Лавану и требует объяснений. Тот оправдывается и объясняет, что не в обычае места выдавать младшую дочь прежде старшей. В итоге они договариваются, что Яаков возьмёт также и Рахель немедленно, а взамен проработает ещё семь лет в доме Лавана.</p>
+            <p>Всевышний видит страдания Леи, что она не любимая жена Яакова, и вознаграждает её детьми. Лея рожает четырёх детей: Реувена, Шимона, Леви и Йехуду.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>Рахель и Лея</h2>
+            <p>Рахель завидует своей сестре, которая удостоилась детей, и обращает свою боль и разочарование к Яакову, своему мужу. Она предлагает, чтобы он взял её служанку Билгу, и, возможно, через её рождение придёт благословение и самой Рахели. Билга действительно рожает двух сыновей Яакову: Дана и Нафтали.</p>
+            <p>Лея, которая тем временем также перестала рожать, идёт путём своей сестры и отдаёт свою служанку Зилпу Яакову. Зилпа также рожает двух детей: Гада и Ашера.</p>
+            <p>Пример сложных отношений в доме Яакова мы узнаём из следующей истории: Реувен, первенец Яакова и Леи, возвращается с поля с мандрагорами в руках. Он приносит их своей матери. Рахель видит и глаза её горят желанием. Она обращается к Лее и просит мандрагоры. Лея отвечает гневно: мало того, что ты забрала у меня мужа, так ещё и мандрагоры моего сына хочешь?!...</p>
+            <p>В конце концов Рахель получает мандрагоры в обмен на обещание, что Яаков будет с Леей в то время, когда должен был быть с Рахелью.</p>
+            <p>Лея действительно вспоминается после рождения двух детей своей служанки, и она рожает ещё двух сыновей - Иссахара и Звулуна, а также одну дочь - Дину.</p>
+            <p>Рахель, столь удручённая, усиливает свои молитвы. Всевышний слышит её молитву, и она тоже удостаивается сына - Йосефа.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>Новая сделка</h2>
+            <p>После рождения Йосефа, когда прошло 14 лет его пребывания в Харане, Яаков решает вернуться в дом своего отца. Однако Лаван, который знает, что с приходом Яакова благословение пребывает в его доме и делах, просит Яакова остаться ещё на некоторое время и даже предлагает заплатить за это. Яаков соглашается на просьбы Лавана, но говорит, что не желает платы и предпочитает получать благословение Всевышнего.</p>
+            <p>По новому соглашению Яаков будет получать всех овец и коз, которые родятся отныне и на чьей шерсти будут пятна или коричневые точки.</p>
+            <p>Понятно, что Всевышний благословляет Яакова, и вопреки всей статистике, которая была верна до сих пор, стадо наполняется овцами и козами, соответствующими согласованным условиям. Так Яаков становится очень богатым и владельцем имущества.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>Мутная атмосфера</h2>
+            <p>Проходит ещё шесть лет. Яаков слышит, как сыновья Лавана шепчутся, что всё его богатство пришло от их отца. Также лицо Лавана он видит не таким, как вчера и позавчера. Он понимает, что его большое богатство вызывает зависть и портит атмосферу.</p>
+            <p>Он созывает своих двух жён, дочерей Лавана, и рассказывает им о своих чувствах. Он также напоминает им обо всех проделках их отца, его обманах и хитростях. Ещё он рассказывает им о сне, в котором явился ему ангел Всевышнего и побуждает его вернуться в свой дом.</p>
+            <p>Рахель и Лея отвечают в один голос, что и они чувствуют себя чужими и обманутыми в доме своего отца, и они принимают его решение, принятое согласно Божественному повелению.</p>
+        </div>
+
+        <div class="story-section">
+            <h2>Бегство из Харана</h2>
+            <p>Яаков берёт своих жён, детей и всё своё имущество и тайно выходит из Харана, чтобы вернуться на родину к своему отцу Ицхаку. Через три дня Лаван узнаёт об уходе Яакова и его семьи. Он берёт с собой своих сыновей и выходит преследовать Яакова. Ночью Всевышний приходит к Лавану во сне и предостерегает его не причинять вреда Яакову.</p>
+            <p>На седьмой день 'исхода из Харана' Лаван настигает стан Яакова на горе Гилад. Он обращается к Яакову с тяжёлыми обвинениями в том, что тот решил бежать, не сообщив ему, и забрал его дочерей и внуков, не дав ему хотя бы попрощаться с ними. Лаван также утверждает, что его идолы украдены, и подозревает, что рука Яакова в этом.</p>
+            <p>Яаков объясняет Лавану, что ушёл тайно из опасения, что тот попытается помешать уходу его дочерей. Что касается идолов, Яаков категорически отрицает, так как не знает, что Рахель действительно спрятала идолов своего отца. Он предлагает Лавану провести обыск.</p>
+            <p>Лаван переходит от шатра к шатру и ищет. Когда он приходит в шатёр Рахели, он находит её сидящей на седле верблюда. Рахель извиняется, что не может встать, потому что плохо себя чувствует. Лаван обыскивает весь шатёр, но, конечно, не седло верблюда, где они находятся.</p>
+            <p>После позорного обыска Яаков больше не может сдерживаться и обращается к Лавану с резкими словами. Он перечисляет все проделки, которые Лаван совершал против него на протяжении лет, и в противоположность этому всю свою преданность и вклад в богатство и успех Лавана.</p>
+            <p>В конце концов Лаван предлагает заключить союз, и они действительно возводят Гилад из камней, знак союза между ними.</p>
+            <p>Лаван возвращается в свой дом. Также и Яаков выходит продолжить свой путь домой. По дороге он встречает ангелов, которые пришли сопровождать его в Землю Израиля. Место особой встречи он называет <strong>'Маханаим'</strong> (Два стана).</p>
+        </div>
+
+        <div class="quote">
+            "И устрашился он, и сказал: как страшно место это!<br>Это не что иное, как дом Б-жий,<br>и это врата небесные"
+        </div>
+
+        <div class="story-section">
+            <h2>Что мы выносим из главы?</h2>
+            <p>Глава Ваеце - это история о новом начале. Яаков покидает дом один, напуган и не уверен в том, что его ждёт. Но он обнаруживает, что даже когда мы одни, мы на самом деле не одиноки.</p>
+            <p>Глава учит нас, что жизнь не всегда проста - есть вызовы, обманы, разочарования. Но есть также любовь, семья, рост и успех. И самое важное - есть также сны, которые напоминают нам, что есть нечто большее, чем то, что мы видим.</p>
+            <p>Яаков прошёл долгий путь - 20 лет в Харане. Он столкнулся с обманом, с завистью, с болью. Но в конце концов он возвращается домой с 12 коленами - народом Израиля, который будет существовать вечно.</p>
+        </div>
+
+        <footer>
+            
+        </footer>
+        </div>
+        </div>
+
+        <!-- Shabbat Times Content -->
+        <div class="tab-content" data-tab="shabbat">
+            <div class="content" data-lang="he" style="display: none;">
+                <header>
+                    <h1>זמני שבת</h1>
+                    <p class="subtitle">פרשת ויצא</p>
+                </header>
+                
+                <div class="prayer-times-section">
+                    <div class="week-info">
+                        <h2>שבוע פרשת ויצא</h2>
+                        <p class="dates">23-29 נובמבר</p>
+                    </div>
+
+                    <div class="shabbat-times-highlight">
+                        <div class="shabbat-time-box candle-lighting">
+                            <div class="icon">
+                                <img src="candles.png" alt="נרות שבת" class="candles-image">
+                            </div>
+                            <div class="time-label">הדלקת נרות</div>
+                            <div class="time-big">15:46</div>
+                            <div class="day-label">ערב שבת</div>
+                        </div>
+                        <div class="shabbat-time-box havdalah">
+                            <div class="icon">
+                                <img src="stars.png" alt="כוכבים" class="stars-image">
+                            </div>
+                            <div class="time-label">צאת השבת</div>
+                            <div class="time-big">17:09</div>
+                            <div class="day-label">מוצאי שבת</div>
+                        </div>
+                    </div>
+
+                    <div class="additional-info">
+                        <div class="info-box">
+                            <h3>תפילות שבת:</h3>
+                            <p>מעריב שישי: 16:35</p>
+                            <p>שחרית: 10:00</p>
+                            <p>מנחה: 12:40</p>
+                            <p>מעריב מוצ״ש: 17:09</p>
+                        </div>
+                        <div class="shavua-tov-box">
+                            <div>
+                                <p>שבת שלום!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer>
+                    
+                </footer>
+            </div>
+
+            <div class="content" data-lang="ru" style="display: block; direction: ltr;">
+                <header>
+                    <h1>Времена Шаббата</h1>
+                    <p class="subtitle">Глава Ваеце</p>
+                </header>
+                
+                <div class="prayer-times-section">
+                    <div class="week-info">
+                        <h2>Неделя главы Ваеце</h2>
+                        <p class="dates">23-29 ноября</p>
+                    </div>
+
+                    <div class="shabbat-times-highlight">
+                        <div class="shabbat-time-box candle-lighting">
+                            <div class="icon">
+                                <img src="candles.png" alt="Свечи Шаббата" class="candles-image">
+                            </div>
+                            <div class="time-label">Зажигание свечей</div>
+                            <div class="time-big">15:46</div>
+                            <div class="day-label">Пятница</div>
+                        </div>
+                        <div class="shabbat-time-box havdalah">
+                            <div class="icon">
+                                <img src="stars.png" alt="Звезды" class="stars-image">
+                            </div>
+                            <div class="time-label">Исход Шаббата</div>
+                            <div class="time-big">17:09</div>
+                            <div class="day-label">Суббота вечером</div>
+                        </div>
+                    </div>
+
+                    <div class="additional-info">
+                        <div class="info-box">
+                            <h3>Молитвы Шаббата:</h3>
+                            <p>Маарив пятница: 16:35</p>
+                            <p>Шахарит: 10:00</p>
+                            <p>Минха: 12:40</p>
+                            <p>Маарив исход: 17:09</p>
+                        </div>
+                        <div class="shavua-tov-box">
+                            <div>
+                                <p>Шаббат Шалом!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer>
+                    
+                </footer>
+            </div>
+        </div>
+
+        <!-- Prayer Times Content -->
+        <div class="tab-content" data-tab="times">
+            <div class="content" data-lang="he" style="display: none;">
+                <header>
+                    <h1>זמני תפילות</h1>
+                    <p class="subtitle">בבית הכנסת בולשאיה ברוניא</p>
+                </header>
+                
+                <div class="prayer-times-section">
+                    <div class="week-info">
+                        <h2>שבוע פרשת ויצא</h2>
+                        <p class="dates">23-29 נובמבר</p>
+                    </div>
+
+                    <div class="times-table">
+                        <div class="times-header">
+                            <div class="time-cell header-cell">יום</div>
+                            <div class="time-cell header-cell">שחרית</div>
+                            <div class="time-cell header-cell">מנחה</div>
+                            <div class="time-cell header-cell">מעריב</div>
+                        </div>
+
+                        <div class="times-row">
+                            <div class="time-cell day-cell">ראשון - חמישי</div>
+                            <div class="time-cell time-value">08:30</div>
+                            <div class="time-cell time-value">15:45</div>
+                            <div class="time-cell time-value">16:55</div>
+                        </div>
+
+                        <div class="times-row">
+                            <div class="time-cell day-cell">שישי</div>
+                            <div class="time-cell time-value">08:30</div>
+                            <div class="time-cell time-value">15:46</div>
+                            <div class="time-cell time-value">16:35</div>
+                        </div>
+
+                        <div class="times-row shabbat-row">
+                            <div class="time-cell day-cell">שבת</div>
+                            <div class="time-cell time-value">10:00</div>
+                            <div class="time-cell time-value">12:40</div>
+                            <div class="time-cell time-value">17:09</div>
+                        </div>
+                    </div>
+
+                    <div class="additional-info">
+                        <div class="info-box">
+                            <h3>שיעור חסידות בוקר:</h3>
+                            <p>ב׳-ה׳: 08:00-08:15</p>
+                            <p>שבת: 09:00-10:00</p>
+                        </div>
+                        <div class="shavua-tov-box">
+                            <div>
+                                <p>שבת שלום!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer>
+                    
+                </footer>
+            </div>
+
+            <div class="content" data-lang="ru" style="display: block; direction: ltr;">
+                <header>
+                    <h1>Расписание молитв</h1>
+                    <p class="subtitle">В синагоге на Большой Бронной</p>
+                </header>
+                
+                <div class="prayer-times-section">
+                    <div class="week-info">
+                        <h2>Неделя главы Ваеце</h2>
+                        <p class="dates">23-29 ноября</p>
+                    </div>
+
+                    <div class="times-table">
+                        <div class="times-header">
+                            <div class="time-cell header-cell">День</div>
+                            <div class="time-cell header-cell">Шахарит</div>
+                            <div class="time-cell header-cell">Минха</div>
+                            <div class="time-cell header-cell">Маарив</div>
+                        </div>
+
+                        <div class="times-row">
+                            <div class="time-cell day-cell">Вс - Чт</div>
+                            <div class="time-cell time-value">08:30</div>
+                            <div class="time-cell time-value">15:45</div>
+                            <div class="time-cell time-value">16:55</div>
+                        </div>
+
+                        <div class="times-row">
+                            <div class="time-cell day-cell">Пятница</div>
+                            <div class="time-cell time-value">08:30</div>
+                            <div class="time-cell time-value">15:46</div>
+                            <div class="time-cell time-value">16:35</div>
+                        </div>
+
+                        <div class="times-row shabbat-row">
+                            <div class="time-cell day-cell">Шаббат</div>
+                            <div class="time-cell time-value">10:00</div>
+                            <div class="time-cell time-value">12:40</div>
+                            <div class="time-cell time-value">17:09</div>
+                        </div>
+                    </div>
+
+                    <div class="additional-info">
+                        <div class="info-box">
+                            <h3>Утренний урок Хасидут:</h3>
+                            <p>Пн-Пт: 08:00-08:15</p>
+                            <p>Суббота: 09:00-10:00</p>
+                        </div>
+                        <div class="shavua-tov-box">
+                            <div>
+                                <p>Шаббат Шалом!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <footer>
+                    
+                </footer>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.content');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        let currentLang = 'ru';
+        let currentTab = 'parasha';
+
+        // Language switching
+        langButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                currentLang = button.dataset.lang;
+                
+                // Update active button
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Update tab button text visibility
+                updateTabButtonText();
+                
+                // Show/hide content
+                updateContent();
+            });
+        });
+
+        // Tab switching
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                currentTab = button.dataset.tab;
+                
+                // Update active button
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Show/hide tab content
+                updateContent();
+            });
+        });
+
+        function updateTabButtonText() {
+            tabButtons.forEach(btn => {
+                const heText = btn.querySelector('.tab-he');
+                const ruText = btn.querySelector('.tab-ru');
+                if (currentLang === 'he') {
+                    heText.style.display = 'inline';
+                    ruText.style.display = 'none';
+                } else {
+                    heText.style.display = 'none';
+                    ruText.style.display = 'inline';
+                }
+            });
+        }
+
+        function updateContent() {
+            // Hide all tab contents
+            tabContents.forEach(tabContent => {
+                tabContent.classList.remove('active');
+            });
+            
+            // Show current tab
+            const activeTabContent = document.querySelector(`.tab-content[data-tab="${currentTab}"]`);
+            if (activeTabContent) {
+                activeTabContent.classList.add('active');
+                
+                // Show/hide language content within the tab
+                const contentsInTab = activeTabContent.querySelectorAll('.content');
+                contentsInTab.forEach(content => {
+                    if (content.dataset.lang === currentLang) {
+                        content.style.display = 'block';
+                        content.style.direction = currentLang === 'he' ? 'rtl' : 'ltr';
+                    } else {
+                        content.style.display = 'none';
+                    }
+                });
+            }
+        }
+
+        // Initialize
+        updateTabButtonText();
+        updateContent();
+    </script>
+</body>
+</html>
